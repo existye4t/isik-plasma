@@ -85,11 +85,12 @@ sudo apt install isik-plasma
 The [PKGBUILD and .SRCINFO](packaging/aur) are ready for AUR submission. The package is not yet published to AUR. To build it from this repository, run
 
 ```bash
-cd packaging/aur
-makepkg -si
+git clone https://github.com/existye4t/isik-plasma.git
+cd isik-plasma
+yay -Bi ./packaging/aur
 ```
 
-AUR publication requires an account with an authorized SSH key. See [AUR submission guidelines](https://wiki.archlinux.org/title/AUR_submission_guidelines).
+This builds the local PKGBUILD. The package will appear in `yay -Ss isik` once it is published to AUR. AUR publication requires an account with an authorized SSH key. See [AUR submission guidelines](https://wiki.archlinux.org/title/AUR_submission_guidelines).
 
 ## Development
 
