@@ -44,7 +44,7 @@ The installer places the binary in `~/.local/bin` and the desktop entry and icon
 ```bash
 isik-plasma                      # Open the interface
 isik-plasma --status             # List display brightness
-isik-plasma --set HDMI-A-1 45     # Set one display to 45%
+isik-plasma --set display0 45     # Set one display to 45%
 ```
 
 Find your display name with `--status`. Presets are stored in the user's configuration directory under `isik-plasma/preferences.json`.
@@ -62,7 +62,34 @@ sudo apt install ./isik-plasma_0.3.0_amd64.deb
 
 The Flatpak requires access to the host KDE PowerDevil D-Bus service. It is distributed as a bundle from GitHub. Flathub publication is not yet available.
 
-An Arch package recipe is in [packaging/aur](packaging/aur). AUR publication requires an AUR account with an authorized SSH key. See the packaging directory for build instructions.
+### APT repository
+
+The signed repository serves amd64 packages for systems with glibc 2.39 or newer. Download the key and check its fingerprint before adding the repository.
+
+```bash
+curl -fsSL https://existye4t.github.io/isik-plasma/isik-plasma-archive-keyring.gpg -o /tmp/isik-plasma-keyring.gpg
+gpg --show-keys --with-fingerprint /tmp/isik-plasma-keyring.gpg
+```
+
+Expected fingerprint `1EE7 6DFF 05CD FA21 847A 6A04 8595 94AF 8BFA 72F9`.
+
+```bash
+sudo install -Dm644 /tmp/isik-plasma-keyring.gpg /usr/share/keyrings/isik-plasma.gpg
+echo 'deb [signed-by=/usr/share/keyrings/isik-plasma.gpg] https://existye4t.github.io/isik-plasma stable main' | sudo tee /etc/apt/sources.list.d/isik-plasma.list
+sudo apt update
+sudo apt install isik-plasma
+```
+
+### Arch Linux
+
+The [PKGBUILD and .SRCINFO](packaging/aur) are ready for AUR submission. The package is not yet published to AUR. To build it from this repository, run
+
+```bash
+cd packaging/aur
+makepkg -si
+```
+
+AUR publication requires an account with an authorized SSH key. See [AUR submission guidelines](https://wiki.archlinux.org/title/AUR_submission_guidelines).
 
 ## Development
 
