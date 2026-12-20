@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.existye4t.Isik</id>
+  <name>Isik Plasma</name>
+  <summary>Control display brightness in KDE Plasma</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT</project_license>
+  <description><p>Isik Plasma provides a brightness slider, per-display controls and reusable presets for KDE Plasma.</p></description>
+  <launchable type="desktop-id">io.github.existye4t.Isik.desktop</launchable>
+  <url type="homepage">https://github.com/existye4t/isik-plasma</url>
+  <url type="bugtracker">https://github.com/existye4t/isik-plasma/issues</url>
+  <provides><binary>isik-plasma</binary></provides>
+  <content_rating type="oars-1.1"/>
+</component>

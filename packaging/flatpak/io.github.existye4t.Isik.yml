@@ -1,0 +1,23 @@
+app-id: io.github.existye4t.Isik
+runtime: org.freedesktop.Platform
+runtime-version: '25.08'
+sdk: org.freedesktop.Sdk
+command: isik-plasma
+finish-args:
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --share=ipc
+  - --device=dri
+  - --talk-name=org.kde.Solid.PowerManagement
+modules:
+  - name: isik-plasma
+    buildsystem: simple
+    build-commands:
+      - install -Dm755 isik-plasma /app/bin/isik-plasma
+      - install -Dm644 isik-plasma.desktop /app/share/applications/io.github.existye4t.Isik.desktop
+      - install -Dm644 isik-plasma.svg /app/share/icons/hicolor/scalable/apps/io.github.existye4t.Isik.svg
+      - install -Dm644 io.github.existye4t.Isik.metainfo.xml /app/share/metainfo/io.github.existye4t.Isik.metainfo.xml
+      - sed -i 's/Icon=isik-plasma/Icon=io.github.existye4t.Isik/' /app/share/applications/io.github.existye4t.Isik.desktop
+    sources:
+      - type: dir
+        path: ../../build-artifacts

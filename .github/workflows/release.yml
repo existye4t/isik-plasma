@@ -1,0 +1,48 @@
+name: Linux packages
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  packages:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: System dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libudev-dev libxkbcommon-dev libwayland-dev libgl1-mesa-dev libegl1-mesa-dev flatpak flatpak-builder dpkg-dev
+      - name: Build
+        run: |
+          cargo build --release --locked
+          mkdir -p build-artifacts dist
+          cp target/release/isik-plasma isik-plasma.desktop isik-plasma.svg build-artifacts/
+          cp packaging/flatpak/io.github.existye4t.Isik.metainfo.xml build-artifacts/
+      - name: Debian package
+        run: packaging/debian/build.sh "${GITHUB_REF_NAME#v}"
+      - name: Flatpak bundle
+        run: |
+          flatpak remote-add --user --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
+          flatpak install --user -y --noninteractive flathub org.freedesktop.Platform//25.08 org.freedesktop.Sdk//25.08
+          flatpak-builder --user --repo=flatpak-repo flatpak-build packaging/flatpak/io.github.existye4t.Isik.yml
+          flatpak build-bundle flatpak-repo dist/Isik-Plasma-x86_64.flatpak io.github.existye4t.Isik
+      - name: AppImage
+        run: |
+          curl -fL https://github.com/linuxdeploy/linuxdeploy/releases/download/continuous/linuxdeploy-x86_64.AppImage -o linuxdeploy
+          curl -fL https://github.com/linuxdeploy/linuxdeploy-plugin-appimage/releases/download/continuous/linuxdeploy-plugin-appimage-x86_64.AppImage -o linuxdeploy-plugin-appimage
+          chmod +x linuxdeploy linuxdeploy-plugin-appimage
+          export APPIMAGE_EXTRACT_AND_RUN=1
+          export PATH="$PWD:$PATH"
+          ./linuxdeploy --appdir AppDir --executable build-artifacts/isik-plasma --desktop-file isik-plasma.desktop --icon-file isik-plasma.svg --output appimage
+          mv ./*.AppImage dist/Isik-Plasma-x86_64.AppImage
+      - name: Collect packages
+        run: |
+          mv ./*.deb dist/
+          cd dist
+          sha256sum * > SHA256SUMS
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" dist/* --title "Isik Plasma ${GITHUB_REF_NAME#v}" --generate-notes
