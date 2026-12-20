@@ -19,11 +19,11 @@
 - Use the terminal for quick status checks and adjustments.
 - Install a desktop menu entry and icon for your user account.
 
-Isik uses `kscreen-doctor` to communicate with Plasma. KDE determines whether brightness is controlled through hardware or software and stores the display configuration. Monitor support varies. Isik does not change DDC/CI settings or guarantee physical backlight control.
+Isik communicates with the KDE PowerDevil ScreenBrightness D-Bus interface. KDE determines whether brightness is controlled through hardware or software and stores the display configuration. Monitor support varies. Isik does not change DDC/CI settings or guarantee physical backlight control.
 
 ## Requirements
 
-- Linux with KDE Plasma and `kscreen-doctor` on your PATH
+- Linux with KDE Plasma and PowerDevil
 - Rust stable and Cargo
 - Linux graphics and windowing development libraries required by eframe
 
@@ -48,6 +48,21 @@ isik-plasma --set HDMI-A-1 45     # Set one display to 45%
 ```
 
 Find your display name with `--status`. Presets are stored in the user's configuration directory under `isik-plasma/preferences.json`.
+
+## Linux packages
+
+The [release page](https://github.com/existye4t/isik-plasma/releases) provides an x86_64 AppImage, a Flatpak bundle and a Debian package for each tagged release.
+
+```bash
+chmod +x Isik-Plasma-x86_64.AppImage
+./Isik-Plasma-x86_64.AppImage
+flatpak install --user ./Isik-Plasma-x86_64.flatpak
+sudo apt install ./isik-plasma_0.3.0_amd64.deb
+```
+
+The Flatpak requires access to the host KDE PowerDevil D-Bus service. It is distributed as a bundle from GitHub. Flathub publication is not yet available.
+
+An Arch package recipe is in [packaging/aur](packaging/aur). AUR publication requires an AUR account with an authorized SSH key. See the packaging directory for build instructions.
 
 ## Development
 
