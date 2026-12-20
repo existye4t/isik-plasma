@@ -14,6 +14,6 @@ pkgbase = isik-plasma
 	depends = wayland
 	depends = powerdevil
 	source = https://github.com/existye4t/isik-plasma/archive/refs/tags/v0.3.0.tar.gz
-	sha256sums = SKIP
+	sha256sums = e3a8287c1718210e418a1b4e4a7784080d031998cf5960408462679aea2f7d14
 
 pkgname = isik-plasma

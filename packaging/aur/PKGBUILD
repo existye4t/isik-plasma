@@ -8,7 +8,7 @@ license=('MIT')
 depends=('gcc-libs' 'glibc' 'libglvnd' 'libx11' 'libxkbcommon' 'wayland' 'powerdevil')
 makedepends=('cargo')
 source=("$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('SKIP')
+sha256sums=('e3a8287c1718210e418a1b4e4a7784080d031998cf5960408462679aea2f7d14')
 build() {
   cd "$srcdir/isik-plasma-$pkgver"
   cargo build --release --locked
