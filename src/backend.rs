@@ -33,10 +33,7 @@ pub fn read() -> Result<Vec<Display>, String> {
         } else {
             None
         };
-        displays.push(Display {
-            name,
-            brightness,
-        });
+        displays.push(Display { name, brightness });
     }
     Ok(displays)
 }

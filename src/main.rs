@@ -120,11 +120,10 @@ impl eframe::App for App {
                     self.selected = old
                         .and_then(|n| self.displays.iter().position(|d| d.name == n))
                         .unwrap_or(0);
-                    if self.pending.is_none() {
-                        if let Some(v) = self.displays.get(self.selected).and_then(|d| d.brightness)
-                        {
-                            self.level = v;
-                        }
+                    if self.pending.is_none()
+                        && let Some(v) = self.displays.get(self.selected).and_then(|d| d.brightness)
+                    {
+                        self.level = v;
                     }
                     self.message = if self.displays.is_empty() {
                         "No displays found".into()
@@ -219,10 +218,8 @@ impl eframe::App for App {
                             }
                         });
                     });
-                    if changed {
-                        if let Some(d) = self.displays.get(self.selected) {
-                            self.pending = Some((d.name.clone(), self.level, Instant::now()));
-                        }
+                    if changed && let Some(d) = self.displays.get(self.selected) {
+                        self.pending = Some((d.name.clone(), self.level, Instant::now()));
                     }
                     if !available {
                         ui.label("Brightness control is unavailable for this display.");
