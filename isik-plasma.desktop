@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Isik Plasma
+Comment=Control display brightness in KDE Plasma
+Exec=isik-plasma
+Icon=isik-plasma
+Terminal=false
+Categories=Settings;HardwareSettings;
+StartupNotify=true
