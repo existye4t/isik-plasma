@@ -1,0 +1,15 @@
+Package: isik-plasma
+Version: 0.3.0
+Architecture: amd64
+Maintainer: existye4t <240194776+existye4t@users.noreply.github.com>
+Depends: libc6 (>= 2.39), libgcc-s1, libgl1, libx11-6, libxkbcommon0, libwayland-client0, powerdevil
+Filename: pool/main/i/isik-plasma/isik-plasma_0.3.0_amd64.deb
+Size: 4517248
+MD5sum: eadcb8d58b06063fc6450b2e98d72a44
+SHA1: f88b58bfa35effc0c5a97259c86d63b54a424598
+SHA256: 09b4be8cd2733984fd739a5f9fdaa89c80aa1dd9f863543c53bdc4a817ff1e72
+Section: utils
+Priority: optional
+Description: Brightness controller for KDE Plasma
+ A Rust desktop application for display brightness and presets.
+

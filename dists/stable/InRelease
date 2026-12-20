@@ -1,0 +1,22 @@
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA512
+
+Origin: Isik Plasma
+Label: Isik Plasma
+Suite: stable
+Codename: stable
+Architectures: amd64
+Components: main
+Description: Isik Plasma packages
+Date: Sun, 20 Dec 2026 18:28:13 GMT
+SHA256:
+ 61f2ef709fee832579a9a60fd8afcf318c80cc11db964db28582114069bbe1ef 612 main/binary-amd64/Packages
+ 3828ab5aafe0d05f8f523c8f726f62c146ea6cfbde05c39dd09d2975ecff2834 444 main/binary-amd64/Packages.gz
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEARYKAB0WIQQe523/Bc36IYR6agSFlZSvi/py+QUCaygePQAKCRCFlZSvi/py
++b8CAQC15+lLu4d6b3vPtas8/7XJa4SW8Y628k/THe9FWsb7bAEA8Ft1ltgdpaVM
+uukzozQvWEoau2GbedcJkKAY8ymRfQU=
+=7/pb
+-----END PGP SIGNATURE-----
